@@ -276,8 +276,15 @@ class ThebeSourceNode(docutils.nodes.container):
         return '<div class="{}" data-executable="true" data-language="{}">'\
                .format(code_class, language)
 
-    def depart_html(self):
-        return '</div>'
+    def visit_html(self):
+        code_class = 'thebelab-code'
+        if self['hide_code']:
+            code_class += ' thebelab-hidden'
+        if self['code_below']:
+            code_class += ' thebelab-below'
+        language = self['language']
+        return '<div class="{}" data-executable="true" data-language="{}">'\
+               .format(code_class, language)
 
 
 class ThebeOutputNode(docutils.nodes.container):
