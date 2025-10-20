@@ -158,38 +158,33 @@ class JupyterCell(Directive):
     }
 
     def run(self):
+        """TODO: Implement this function"""
         if self.arguments:
-            # As per 'sphinx.directives.code.LiteralInclude'
-            env = self.state.document.settings.env
-            rel_filename, filename = env.relfn2path(self.arguments[0])
-            env.note_dependency(rel_filename)
-            if self.content:
-                logger.warning(
-                    'Ignoring inline code in Jupyter cell included from "{}"'
-                    .format(rel_filename)
-                )
-            try:
-                with open(filename) as f:
-                    content = [line.rstrip() for line in f.readlines()]
-            except (IOError, OSError):
-                raise IOError(
-                    'File {} not found or reading it failed'.format(filename)
-                )
+            # Read code from file
+            filename = self.arguments[0]
+            # Make filename relative to the source file
+            filename = os.path.join(os.path.dirname(self.state.document.current_source), filename)
+            with open(filename, 'r') as f:
+                code = f.read()
         else:
-            self.assert_has_content()
-            content = self.content
-
-        return [JupyterCellNode(
-            '',
-            docutils.nodes.literal_block(
-                text='\n'.join(content),
-            ),
-            hide_code=('hide-code' in self.options),
-            hide_output=('hide-output' in self.options),
-            code_below=('code-below' in self.options),
-            raises=self.options.get('raises'),
-            stderr=('stderr' in self.options),
-        )]
+            # Use directive content as code
+            code = '\n'.join(self.content)
+    
+        # Create a literal block node to hold the code
+        literal = docutils.nodes.literal_block(code, code)
+        literal['language'] = 'python'  # Default language, will be updated later
+    
+        # Create the JupyterCellNode with the literal block as child
+        node = JupyterCellNode('', literal)
+    
+        # Store directive options as node attributes
+        node.attributes['hide_code'] = 'hide-code' in self.options
+        node.attributes['hide_output'] = 'hide-output' in self.options
+        node.attributes['code_below'] = 'code-below' in self.options
+        node.attributes['raises'] = self.options.get('raises')
+        node.attributes['stderr'] = 'stderr' in self.options
+    
+        return [node]
 
 
 class ThebeButton(Directive):
