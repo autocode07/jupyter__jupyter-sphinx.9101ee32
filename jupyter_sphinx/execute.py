@@ -170,7 +170,7 @@ class JupyterCell(Directive):
                 )
             try:
                 with open(filename) as f:
-                    content = [line.rstrip() for line in f.readlines()]
+                    pass
             except (IOError, OSError):
                 raise IOError(
                     'File {} not found or reading it failed'.format(filename)
