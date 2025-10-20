@@ -689,11 +689,7 @@ def add_thebelab_library(doctree, env):
             return
 
         with open(filename, 'r') as config_file:
-            try:
-                thebe_config = json.load(config_file)
-            except ValueError:
-                logger.warning('The supplied thebelab configuration file is not in JSON format.')
-                return
+            pass
     else:
         logger.warning('The supplied thebelab configuration should be either a filename or a dictionary.')
         return
