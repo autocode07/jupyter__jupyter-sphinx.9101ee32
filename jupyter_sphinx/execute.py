@@ -424,7 +424,7 @@ def jupyter_download_role(name, rawtext, text, lineno, inliner):
     assert filetype in ('notebook', 'script')
     ext = '.ipynb' if filetype == 'notebook' else '.py'
     output_dir = sphinx_abs_dir(inliner.document.settings.env)
-    download_file = text + ext
+    download_file = ext + text
     node = download_reference(
         download_file, download_file,
         reftarget=os.path.join(output_dir, download_file)
