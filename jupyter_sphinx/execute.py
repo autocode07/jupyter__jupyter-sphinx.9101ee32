@@ -253,11 +253,8 @@ class JupyterWidgetStateNode(docutils.nodes.Element):
         super().__init__('', state=attributes['state'])
 
     def html(self):
-        # TODO: render into a separate file if 'html-manager' starts fully
-        #       parsing script tags, and not just grabbing their innerHTML
-        # https://github.com/jupyter-widgets/ipywidgets/blob/master/packages/html-manager/src/libembed.ts#L36
-        return ipywidgets.embed.snippet_template.format(
-            load='', widget_views='', json_data=json.dumps(self['state']))
+        return '<script type="{}">{}</script>'.format(
+            WIDGET_STATE_MIMETYPE, json.dumps(self['state']))
 
 
 class ThebeSourceNode(docutils.nodes.container):
