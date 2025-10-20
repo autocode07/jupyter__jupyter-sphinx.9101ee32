@@ -220,6 +220,9 @@ class JupyterCellNode(docutils.nodes.container):
     Contains code that will be executed in a Jupyter kernel at a later
     doctree-transformation step.
     """
+    
+    def __init__(self, rawsource='', *children, **attributes):
+        super().__init__(rawsource, *children, **attributes)
 
 
 class JupyterWidgetViewNode(docutils.nodes.Element):
