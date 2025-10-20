@@ -284,7 +284,8 @@ class ThebeOutputNode(docutils.nodes.container):
     """Container that holds all the output nodes when thebelab is enabled"""
 
     def visit_html(self):
-        return '<div class="thebelab-output" data-output="true">'
+        state = json.dumps(self['state'])
+        return '<script type="{}">{}</script>'.format(WIDGET_STATE_MIMETYPE, state)
 
     def depart_html(self):
         return '</div>'
