@@ -349,12 +349,12 @@ class ExecuteJupyterCells(SphinxTransform):
 
         for first, *nodes in nodes_by_notebook:
             if isinstance(first, JupyterKernelNode):
-                kernel_name = first['kernel_name'] or default_kernel
-                file_name = first['kernel_id'] or next(default_names)
-            else:
                 nodes = (first, *nodes)
                 kernel_name = default_kernel
                 file_name = next(default_names)
+            else:
+                kernel_name = first['kernel_name'] or default_kernel
+                file_name = first['kernel_id'] or next(default_names)
 
             notebook = execute_cells(
                 kernel_name,
