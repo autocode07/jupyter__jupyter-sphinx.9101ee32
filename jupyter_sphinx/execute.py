@@ -569,14 +569,7 @@ def attach_outputs(output_nodes, node, thebe_config, cm_language):
             else:
                 node.children = node.children + [thebe_output]
     else:
-        if node.attributes['hide_code']:
-            node.children = []
-
-        if not node.attributes['hide_output']:
-            if node.attributes['code_below']:
-                node.children = output_nodes + node.children
-            else:
-                node.children = node.children + output_nodes
+        pass
 
 
 def default_notebook_names(basename):
