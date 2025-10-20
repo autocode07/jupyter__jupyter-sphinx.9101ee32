@@ -793,6 +793,7 @@ def setup(app):
 
     # Used to render the ThebeSourceNode conditionally for non-HTML builders
     def visit_thebe_source(self, node):
+        """Visit ThebeSourceNode for non-HTML builders"""
         if node['hide_code']:
             raise docutils.nodes.SkipNode
         else:
